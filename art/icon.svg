@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- One ring, two keys, cut differently: the same house, not the same doors. -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="rotate(27 256 128)">
+      <path d="M256 252V462" stroke="#2f7d78" stroke-width="58"/>
+      <path d="M262 446h66M262 362h44" stroke="#2f7d78" stroke-width="50"/>
+    </g>
+    <g transform="rotate(-27 256 128)">
+      <path d="M256 252V462" stroke="#f2b84b" stroke-width="58"/>
+      <path d="M262 446h44M262 362h66" stroke="#f2b84b" stroke-width="50"/>
+    </g>
+    <circle cx="256" cy="136" r="92" stroke="#4fb3a9" stroke-width="54"/>
+  </g>
+</svg>

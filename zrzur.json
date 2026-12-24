@@ -1,0 +1,11 @@
+{ "version": 1,
+  "kinds": [
+    { "id": "role_given", "group": "security", "for": ["person"], "on": true, "mail": false },
+    { "id": "role_taken", "group": "security", "for": ["person"], "on": true, "mail": false },
+    { "id": "role_ends", "group": "security", "for": ["person"], "on": true, "mail": true },
+    { "id": "role_ended", "group": "security", "for": ["person"], "on": true, "mail": false },
+    { "id": "team_given", "group": "security", "for": ["event"], "on": false, "mail": false },
+    { "id": "team_taken", "group": "security", "for": ["event"], "on": false, "mail": false },
+    { "id": "team_ends", "group": "security", "for": ["event"], "on": false, "mail": false },
+    { "id": "team_ended", "group": "security", "for": ["event"], "on": false, "mail": false }
+  ] }

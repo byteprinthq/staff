@@ -1,0 +1,22 @@
+{
+  "id": "staff",
+  "name": "Staff",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Your helpers get exactly the rights they need, and not one more. Everything they do is written down.",
+  "keywords": ["staff", "roles", "team", "rights", "permissions"],
+  "provider": "Staff\\StaffProvider",
+  "autoload": { "Staff\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "staffx",
+    "screens": [
+      { "id": "desk", "area": "account", "path": "staff", "when": { "runtime": true }, "nav": { "label": "Staff", "icon": "user-key", "order": 45 } },
+      { "id": "admin", "area": "admin", "path": "staff", "nav": { "label": "Staff", "icon": "user-key", "order": 47 } }
+    ]
+  }
+}

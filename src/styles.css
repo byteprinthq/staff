@@ -1,0 +1,492 @@
+/* Our classes start with staffx. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(staffx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(staffx);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel's quiet grey and its red are too close to the ground of a card to read small text. */
+html {
+    --staffx-quiet: color-mix(in oklab, var(--muted-foreground) 25%, var(--foreground));
+    --staffx-red: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+}
+
+.staffx-page,
+.staffx-form,
+.staffx-bar {
+    line-height: 1.5;
+}
+/* The panel writes buttons, titles and labels in capitals. Not on our pages. */
+.staffx-page :is(h1, h2, h3, button, a, label, legend, th),
+.staffx-form :is(label, legend, button),
+.staffx-bar button,
+[role='dialog']:has(.staffx-form, .staffx-ready, .staffx-ask) :is(h2, button) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+[role='dialog']:has([dir='rtl']:is(.staffx-form, .staffx-ready, .staffx-ask)) {
+    direction: rtl;
+}
+/* The title leaves room for the sign that closes a dialog. */
+[role='dialog']:has(.staffx-form, .staffx-ready, .staffx-ask) h2 {
+    padding-inline-end: 44px;
+    overflow-wrap: anywhere;
+}
+/* "Cancel" stands on a lighter ground in the panel, 4.26:1 in the dark. */
+:is(.staffx-stack, [role='dialog']:has(.staffx-form, .staffx-ready, .staffx-ask)) button.bg-popover:not(:hover) {
+    background: transparent;
+}
+/* The line below the title of the page is the panel's, in its quiet grey. */
+.staffx-page :is(h1, h2) + p,
+.staffx-page .input-help,
+[role='dialog'] .staffx-form .input-help {
+    color: var(--staffx-quiet);
+}
+.staffx-page h3 {
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+.staffx-stack,
+.staffx-form,
+.staffx-edit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+.staffx-edit {
+    gap: 28px;
+}
+.staffx-soft,
+.staffx-help,
+.staffx-when,
+.staffx-facts,
+.staffx-empty {
+    color: var(--staffx-quiet);
+    font-size: 0.8125rem;
+}
+.staffx-help {
+    display: block;
+    font-weight: 400;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+.staffx-wrong {
+    color: var(--staffx-red);
+    font-size: 0.8125rem;
+}
+.staffx-empty {
+    padding-block: 28px;
+    text-align: center;
+}
+.staffx-when {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+.staffx-short {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-width: 75ch;
+}
+.staffx-code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8125rem;
+}
+.staffx-loading {
+    padding-block: 40px;
+}
+.staffx-problem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.staffx-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+}
+.staffx-pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 16px;
+}
+.staffx-three {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+}
+.staffx-pairs dt {
+    color: var(--staffx-quiet);
+    font-size: 0.8125rem;
+}
+.staffx-search {
+    max-width: 360px;
+    margin-bottom: 8px;
+}
+
+/* A role or a state: a word and a small dot in its color */
+:is(.staffx-role, .staffx-state) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.staffx-dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--muted-foreground);
+}
+.staffx-dot[data-color='accent'] {
+    background: var(--primary);
+}
+.staffx-dot[data-color='success'] {
+    background: var(--success);
+}
+.staffx-dot[data-color='warning'] {
+    background: var(--warning);
+}
+.staffx-dot[data-color='destructive'] {
+    background: var(--destructive);
+}
+.staffx-mine .staffx-role {
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.staffx-mine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+}
+.staffx-note {
+    padding: 12px 16px;
+    border: 1px solid var(--warning);
+    border-radius: 12px;
+}
+
+/* Lists */
+.staffx-rows {
+    display: grid;
+}
+.staffx-rows > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 12px;
+    border-top: 1px solid var(--border);
+}
+.staffx-rows > li:first-child {
+    border-top: 0;
+}
+.staffx-main {
+    display: grid;
+    flex: 1 1 300px;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.staffx-main strong {
+    color: var(--foreground);
+    font-weight: 600;
+}
+.staffx-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 16px;
+    font-variant-numeric: tabular-nums;
+}
+.staffx-meters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 8px 24px;
+    max-width: 560px;
+    margin-top: 8px;
+}
+.staffx-meters > div {
+    display: grid;
+    gap: 6px;
+}
+.staffx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+.staffx-action {
+    min-width: 40px;
+    min-height: 32px;
+    padding-inline: 8px;
+    border-radius: 6px;
+    color: var(--staffx-quiet);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        color 140ms ease-out,
+        transform 140ms ease-out;
+}
+.staffx-action:hover {
+    color: var(--foreground);
+}
+.staffx-danger:hover {
+    color: var(--staffx-red);
+}
+.staffx-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 16px;
+    color: var(--staffx-quiet);
+    font-size: 0.8125rem;
+}
+
+/* One of a few */
+.staffx-tabs,
+.staffx-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.staffx-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding-inline: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--staffx-quiet);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        color 140ms ease-out,
+        border-color 140ms ease-out,
+        transform 140ms ease-out;
+}
+.staffx-tab:hover {
+    color: var(--foreground);
+}
+.staffx-tab:is([aria-pressed='true'], [aria-checked='true']) {
+    border-color: var(--primary);
+    color: var(--foreground);
+}
+:is(.staffx-tab, .staffx-action):active {
+    transform: scale(0.97);
+}
+:is(.staffx-tab, .staffx-action, .staffx-table, .staffx-allows summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+/* Rights */
+.staffx-groups {
+    columns: 2 360px;
+    column-gap: 32px;
+}
+.staffx-group {
+    position: relative;
+    break-inside: avoid;
+    padding-bottom: 24px;
+}
+.staffx-group legend {
+    display: block;
+    padding-bottom: 4px;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.staffx-all {
+    position: absolute;
+    inset-block-start: -31px;
+    inset-inline-end: 0;
+}
+.staffx-right {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-block: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+.staffx-right > :first-child {
+    flex: none;
+    margin-top: 2px;
+}
+.staffx-chosen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin-top: 6px;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+.staffx-holds {
+    margin-top: 4px;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+.staffx-end {
+    margin-top: 20px;
+}
+.staffx-allows summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    border-radius: 6px;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+.staffx-allows summary::before {
+    width: 7px;
+    height: 7px;
+    margin-inline: 2px 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    content: '';
+    transform: rotate(-45deg);
+    transition: transform 140ms ease-out;
+}
+[dir='rtl'] .staffx-allows summary::before {
+    transform: rotate(135deg);
+}
+.staffx-allows[open] summary::before {
+    transform: rotate(45deg);
+}
+.staffx-allows dl {
+    display: grid;
+    gap: 10px;
+    padding-block: 8px;
+    font-size: 0.8125rem;
+}
+.staffx-allows dl > div {
+    display: grid;
+    grid-template-columns: minmax(110px, 180px) minmax(0, 1fr);
+    gap: 4px 16px;
+}
+.staffx-allows dt {
+    color: var(--staffx-quiet);
+}
+.staffx-allows dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+}
+.staffx-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+/* Who may do what */
+.staffx-table {
+    overflow-x: auto;
+}
+.staffx-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+.staffx-table :is(th, td) {
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+    font-weight: 400;
+    text-align: start;
+    vertical-align: top;
+    white-space: nowrap;
+}
+.staffx-table thead :is(th, td) {
+    border-top: 0;
+    color: var(--foreground);
+    font-weight: 600;
+}
+.staffx-table tbody td {
+    color: var(--staffx-quiet);
+}
+.staffx-table tbody td[data-may] {
+    color: var(--foreground);
+    font-weight: 600;
+}
+.staffx-table .staffx-between th {
+    padding-top: 20px;
+    border-top: 0;
+    font-weight: 600;
+}
+.staffx-names > span {
+    display: block;
+}
+.staffx-table .staffx-places {
+    min-width: 170px;
+    white-space: normal;
+}
+
+/* Looking at the panel as a role: a bar above the page. It takes its own room, so it covers nothing. */
+.staffx-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+.staffx-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--primary);
+    background: var(--card);
+    color: var(--card-foreground);
+    font-size: 0.875rem;
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+    [role='dialog']:has(.staffx-form, .staffx-ready, .staffx-ask) button {
+        min-width: 40px;
+        min-height: 40px;
+    }
+    :is(.staffx-page button:not([role]), .staffx-actions a) {
+        min-height: 40px;
+    }
+    .staffx-action {
+        min-height: 40px;
+    }
+    .staffx-search {
+        max-width: none;
+    }
+    .staffx-table table {
+        width: max-content;
+        min-width: 100%;
+    }
+    .staffx-table tbody th[scope='row'] {
+        max-width: 170px;
+        white-space: normal;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .staffx-tab,
+    .staffx-action,
+    .staffx-allows summary::before {
+        transition: none;
+    }
+    :is(.staffx-tab, .staffx-action):active {
+        transform: none;
+    }
+}
