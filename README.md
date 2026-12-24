@@ -3,6 +3,8 @@
 Your helpers get exactly the rights they need, and not one more. Out of the box somebody on a Pterodactyl panel is either a full
 administrator or nobody. Staff adds what lies between: roles.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![The roles of a panel, with their people and places](art/page.webp)
 
 ## What you get
@@ -187,9 +189,14 @@ Remove it while it is on. If you switch it off first, it cannot clean up: consol
 All of them work inside short database transactions that are rolled back. The first takes about fifteen minutes, says every ten seconds where
 it is, and runs in parts: `php tests/routes.php helper look`.
 
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
+
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
