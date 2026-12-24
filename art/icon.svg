@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- One ring, two keys, cut differently: the same house, not the same doors. -->
-  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g transform="rotate(27 256 128)">
-      <path d="M256 252V462" stroke="#2f7d78" stroke-width="58"/>
-      <path d="M262 446h66M262 362h44" stroke="#2f7d78" stroke-width="50"/>
-    </g>
-    <g transform="rotate(-27 256 128)">
-      <path d="M256 252V462" stroke="#f2b84b" stroke-width="58"/>
-      <path d="M262 446h44M262 362h66" stroke="#f2b84b" stroke-width="50"/>
-    </g>
-    <circle cx="256" cy="136" r="92" stroke="#4fb3a9" stroke-width="54"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><mask id="s"><rect width="128" height="128" fill="#fff"/><path d="M91 58L117 67V88C117 106 105 114 91 121C77 114 65 106 65 88V67Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/></mask><g mask="url(#s)"><circle cx="52" cy="36" r="25" fill="#8E87E0"/><path d="M8 110a8 8 0 0 1-2-6a46 38 0 0 1 92 0a8 8 0 0 1-8 8H14a8 8 0 0 1-6-2Z" fill="#8E87E0"/></g><path d="M91 62L113 70V88C113 103 103 110 91 116C79 110 69 103 69 88V70Z" fill="#F2AB62" stroke="#F2AB62" stroke-width="6" stroke-linejoin="round"/><rect x="87" y="78" width="8" height="22" rx="4" fill="#FFF1E0"/></svg>
