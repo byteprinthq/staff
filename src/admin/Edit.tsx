@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Ask, Dot, Field, TextField, useRun } from '../parts';
 import { useWords } from '../words';
 import { base, find, type FullRole, groups, type Kind, kinds, type Setup, toggle } from './api';
+import { freely, letGo, sure } from '../step';
 
 export function Edit({ role, setup, onClose }: { role: FullRole; setup: Setup; onClose: () => void }) {
     const { t, locale } = useWords();
@@ -14,7 +15,7 @@ export function Edit({ role, setup, onClose }: { role: FullRole; setup: Setup; o
     const set = (some: Partial<FullRole>) => setNow({ ...now, ...some });
     const limit = (some: Partial<FullRole['limits']>) => set({ limits: { ...now.limits, ...some } });
     const dirty = JSON.stringify(now) !== JSON.stringify(role);
-    useNavigationBlocker(dirty && !busy, { message: t('admin.unsaved') });
+    useNavigationBlocker(() => dirty && !busy && !freely(), { confirm: sure(t('admin.unsaved')) });
     const nowhere = now.limits.only && kinds.every((kind) => now.limits[kind].length === 0);
     const wrong = now.name.trim() === '' || now.rights.length === 0 || nowhere;
     const heavy = now.limits.only ? [] : setup.heavy.filter((right) => now.rights.includes(right));
@@ -27,7 +28,7 @@ export function Edit({ role, setup, onClose }: { role: FullRole; setup: Setup; o
         // What is chosen but switched off is not kept: a list nobody sees would only surprise.
         const limits = now.limits.only ? now.limits : { ...now.limits, nodes: [], eggs: [], owners: [], servers: [] };
         const body = { name: name.trim(), color, rights, keys, limits };
-        void run(() => (role.id === null ? http.post(`${base}/roles`, body) : http.put(`${base}/roles/${role.id}`, body)), 'saved', onClose).finally(() => setAsking(false));
+        void run(() => (role.id === null ? http.post(`${base}/roles`, body) : http.put(`${base}/roles/${role.id}`, body)), 'saved', () => (letGo(), onClose())).finally(() => setAsking(false));
     };
     const form = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -38,7 +39,14 @@ export function Edit({ role, setup, onClose }: { role: FullRole; setup: Setup; o
         return () => clearTimeout(later);
     }, []);
     return (
-        <Card title={role.id === null ? t('admin.new_role') : role.name}>
+        <Card
+            title={role.id === null ? t('admin.new_role') : role.name}
+            actions={
+                <Button isSecondary disabled={busy} onClick={onClose}>
+                    {t('back')}
+                </Button>
+            }
+        >
             <div ref={form} className='staffx-edit'>
                 <TextField label={t('admin.name')} value={now.name} max={60} onChange={(name) => set({ name })} />
                 <div role='radiogroup' aria-label={t('admin.color')} className='staffx-colors'>
@@ -106,7 +114,7 @@ export function Edit({ role, setup, onClose }: { role: FullRole; setup: Setup; o
                 </section>
             </div>
             <div className='staffx-foot'>
-                <Button.Text disabled={busy} onClick={() => (!dirty || window.confirm(t('admin.unsaved'))) && onClose()}>
+                <Button.Text disabled={busy} onClick={onClose}>
                     {t('cancel')}
                 </Button.Text>
                 <Button isLoading={busy} onClick={() => save()}>

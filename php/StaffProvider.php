@@ -36,7 +36,10 @@ final class StaffProvider extends ExtensionProvider
         if (method_exists($loader, 'addPath')) {
             $loader->addPath($this->extensionPath('resources', 'activity'));
         }
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerCommands([TidyCommand::class]);
         $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('staff:tidy')->everyMinute()->when(TidyCommand::waits(...))->withoutOverlapping(5));
         $this->wrapAction(IngestsActivityLogs::class, Trail::fromNode(...));

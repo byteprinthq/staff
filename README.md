@@ -184,6 +184,7 @@ Remove it while it is on. If you switch it off first, it cannot clean up: consol
     node scripts/words.mjs
     php tests/routes.php     inside a test panel: every admin and client route, as each role and as nobody, compared with tests/allowed.txt
     php tests/rules.php      inside a test panel: limits, secrets, forbidden changes, looking as a role
+    php tests/counter.php    inside a test panel: what somebody does elsewhere does not use up the limits of Staff
     php tests/edges.php      inside a test panel: end dates in three time zones, own servers, searching, single rights, traces
 
 All of them work inside short database transactions that are rolled back. The first takes about fifteen minutes, says every ten seconds where

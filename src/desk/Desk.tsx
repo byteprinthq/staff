@@ -1,6 +1,5 @@
 import { Card, PageContentBlock, PageHeading, RouterLinkButton } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
 import { meQuery, type Role } from '../api';
 import { Pending, RoleName, Tabs, Where } from '../parts';
 import { exactly, useWords } from '../words';
@@ -9,6 +8,7 @@ import { Eggs, Extensions, Settings } from './More';
 import { Nodes } from './Nodes';
 import { People } from './People';
 import { Servers } from './Servers';
+import { useAddress } from '../step';
 
 const parts = { servers: Servers, people: People, nodes: Nodes, eggs: Eggs, settings: Settings, extensions: Extensions, activity: Log };
 type Part = keyof typeof parts;
@@ -17,10 +17,10 @@ export default function Desk() {
     const words = useWords();
     const { t, dir, locale } = words;
     const { data, error, refetch } = useQuery(meQuery);
-    const [chosen, setChosen] = useState<Part | null>(null);
+    const [chosen, setChosen] = useAddress('tab', 'node');
     const role = data?.role;
     const open = (Object.keys(parts) as Part[]).filter((part) => role?.rights.includes(`${part}.see`));
-    const part = chosen && open.includes(chosen) ? chosen : open[0];
+    const part = open.find((one) => one === chosen) ?? open[0];
     const Shown = part && parts[part];
     return (
         <PageContentBlock title={t('title') || 'Staff'} className='staffx-page'>

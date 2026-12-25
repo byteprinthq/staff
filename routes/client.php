@@ -8,6 +8,6 @@ Route::controller(MeController::class)->group(function (): void {
     Route::get('/', 'show');
     Route::get('/words/{language}', 'words')->where('language', '[A-Za-z_-]{2,12}');
     Route::get('/colleagues', 'colleagues');
-    Route::post('/people/{person}/password', 'password')->whereNumber('person')->middleware('throttle:10,1');
+    Route::post('/people/{person}/password', 'password')->whereNumber('person')->middleware('throttle:10,1,staff-password');
     Route::delete('/look', 'stop');
 });

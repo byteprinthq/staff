@@ -4,6 +4,7 @@ import { Action, Ask, RoleName, useRun, Where } from '../parts';
 import { useWords } from '../words';
 import { base, type FullRole, placesOf, type Setup } from './api';
 import { Edit } from './Edit';
+import { useStep } from '../step';
 
 /** Chosen places are where a new role starts. "Everywhere" is a decision, not a default. */
 const start = { only: true, admins: false, nodes: [], eggs: [], owners: [], servers: [] };
@@ -11,7 +12,7 @@ const start = { only: true, admins: false, nodes: [], eggs: [], owners: [], serv
 export function Roles({ setup }: { setup: Setup }) {
     const { t, dir, locale } = useWords();
     const { busy, run } = useRun();
-    const [edit, setEdit] = useState<FullRole | null>(null);
+    const [edit, setEdit] = useStep<FullRole | null>(null, (role) => (role ? String(role.id ?? 'new') : ''), (name) => setup.roles.find((role) => String(role.id) === name), 'role');
     const [adding, setAdding] = useState(false);
     const [gone, setGone] = useState<(FullRole & { id: number }) | null>(null);
     const from = useRef<number | null | undefined>(undefined);

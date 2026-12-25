@@ -4,12 +4,13 @@ import { useState } from 'react';
 import { type Address, list, type Node, type Role } from '../api';
 import { Action, Ask, Dot, Empty, Pager, Pending, TextField, useRun } from '../parts';
 import { bytes, useWords } from '../words';
+import { useStep } from '../step';
 
 export function Nodes({ role, look }: { role: Role; look: boolean }) {
     const { t, locale } = useWords();
     const [page, setPage] = useState(1);
     const [node, setNode] = useState<Node | null>(null);
-    const [addresses, setAddresses] = useState<Node | null>(null);
+    const [addresses, setAddresses] = useStep<Node | null>(null, (one) => (one ? String(one.id) : ''), undefined, 'node');
     const { data, error, refetch } = useQuery({ queryKey: ['staff', 'nodes', page], queryFn: () => list<Node>('nodes', { page, per_page: 20, sort: 'name' }), placeholderData: keepPreviousData });
     const size = (value: number) => bytes(value * 1024 * 1024, locale);
     if (addresses) return <Addresses node={addresses} change={!look && role.rights.includes('allocations.change')} onBack={() => setAddresses(null)} />;

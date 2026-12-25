@@ -1,6 +1,5 @@
 import { Card, PageContentBlock, PageHeading } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
 import { Pending, Tabs } from '../parts';
 import { useWords } from '../words';
 import { setupQuery } from './api';
@@ -8,6 +7,7 @@ import { Members } from './Members';
 import { Overview } from './Overview';
 import { Roles } from './Roles';
 import { Trail } from './Trail';
+import { useAddress } from '../step';
 
 const parts = ['roles', 'members', 'overview', 'trail'] as const;
 
@@ -15,7 +15,8 @@ export default function Admin() {
     const words = useWords();
     const { t, dir } = words;
     const { data, error, refetch } = useQuery(setupQuery);
-    const [part, setPart] = useState<(typeof parts)[number]>('roles');
+    const [asked, setPart] = useAddress('tab', 'role');
+    const part = parts.find((one) => one === asked) ?? 'roles';
     return (
         <PageContentBlock title={t('title') || 'Staff'} className='staffx-page'>
             <div dir={dir}>
