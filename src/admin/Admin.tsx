@@ -24,11 +24,8 @@ export default function Admin() {
                 {!words.ready || !data ? (
                     <Card>
                         <Pending
-                            error={error ?? (words.failed ? new Error() : null)}
-                            again={() => {
-                                words.again();
-                                void refetch();
-                            }}
+                            error={error}
+                            again={() => void refetch()}
                         />
                     </Card>
                 ) : (

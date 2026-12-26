@@ -4,6 +4,7 @@
 // that is only looked at, and with API keys. What has to happen stands in allowed.txt. Instead of the controllers something of ours
 // answers "open", so nothing is really done. People, a node and a server are made for the test and never written down for good.
 // php routes.php; needs the installed extension. Parts of it: php routes.php viewer helper support technician all look gone people
+// Half of a role: php routes.php viewer first, then php routes.php viewer second.
 // It says every ten seconds where it is.
 declare(strict_types=1);
 
@@ -140,7 +141,9 @@ $ask = function (string $key, ?User $user, array $more = []) use (&$world): Symf
     return $world->ask($user, $method, '/'.$world->fill($uri), $more['body'] ?? (str_ends_with($uri, '/power') ? ['signal' => 'start'] : []), $more['key'] ?? null, $more['session'] ?? []);
 };
 
-$parts = array_slice($argv, 1) ?: ['viewer', 'helper', 'support', 'technician', 'all', 'look', 'gone', 'people'];
+// "first" and "second" beside the name of a role: every other route, so that no run takes too long. Both together are the whole.
+$half = array_values(array_intersect(['first', 'second'], $argv));
+$parts = array_values(array_diff(array_slice($argv, 1), $half)) ?: ['viewer', 'helper', 'support', 'technician', 'all', 'look', 'gone', 'people'];
 foreach (array_diff($parts, ['viewer', 'helper', 'support', 'technician', 'all', 'look', 'gone', 'people']) as $unknown) {
     exit("There is no part \"$unknown\".\n");
 }
@@ -150,6 +153,9 @@ foreach (array_intersect_key($letters, array_flip($parts)) as $name => $letter) 
     $count = 0;
     foreach (array_keys($routes) as $number => $key) {
         $at($name, $number, count($routes));
+        if (count($half) === 1 && $number % 2 !== ($half[0] === 'first' ? 0 : 1)) {
+            continue;
+        }
         if (! $inAdmin($key) && ! $onServer($key)) {
             continue; // the own account: a role changes nothing there, see below
         }
@@ -181,7 +187,7 @@ foreach (array_intersect_key($letters, array_flip($parts)) as $name => $letter) 
         }
         $roles[$name]->update(['keys' => false]);
     }
-    echo "$name: $count routes open\n";
+    echo "$name", $half ? " (".implode(" and ", $half).")" : "", ": $count routes open\n";
 }
 
 // Looking as a role, nothing at all may change: every route that does not only read, of the whole panel and all extensions, the own account included.

@@ -23,7 +23,7 @@ export function Bar() {
 }
 
 function Shown({ role }: { role: string | null }) {
-    const { t, dir, problem, ready, failed } = useWords();
+    const { t, dir, problem, ready } = useWords();
     const [busy, setBusy] = useState(false);
     const no = t('why.looking');
     useEffect(() => {
@@ -58,7 +58,7 @@ function Shown({ role }: { role: string | null }) {
     };
     const top = useTop();
     // Without the words the button still has to be there: it is the way out.
-    if (!ready && !failed) return null;
+    if (!ready) return null;
     return createPortal(
         <div dir={dir} role='status' className='staffx-bar'>
             <p>{role === null ? t('look.gone') : t('look.bar', { role })}</p>

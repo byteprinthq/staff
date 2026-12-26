@@ -101,7 +101,7 @@ Console, files and the other pages of the server open as far as the role goes.
 
 ## Install
 
-    byp install staff.byp
+    byp install https://github.com/byteprinthq/staff
 
 Then: Admin, Staff. Take a ready role, look through its rights, save, and give it to somebody under *People*. Only administrators see
 this page, and only in the browser: an API key cannot hand out roles.

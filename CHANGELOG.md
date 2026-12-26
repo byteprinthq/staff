@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- The README gives the line that installs it
+- Pages stand sooner: the words are part of the page and no longer asked for at the panel
+
 ## 1.0.1
 
 - Each tab has its own address: the browser's back button goes one tab back, and a reload stays where one was.

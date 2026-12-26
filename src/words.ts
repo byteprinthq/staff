@@ -1,41 +1,24 @@
-import { http, httpErrorToHuman, useExtensionTranslation } from '@pterodactyl/sdk';
-import { useQuery } from '@tanstack/react-query';
+import { httpErrorToHuman } from '@pterodactyl/sdk';
+import { useExtensionTranslation } from './spoken';
 
 export type Say = (key: string, values?: Record<string, string | number>) => string;
 
-/**
- * The words of resources/lang/<language>/ui.php. Text for people never stands in the code.
- *
- * They come from our own route in one piece. For any language but English the panel asks its route for two at once ("ar+en"), and that
- * route refuses; people would read the names of the words then.
- */
+/** The words of resources/lang/<language>/ui.php, from the build. Text for people never stands in the code. */
 export function useWords() {
-    const { locale } = useExtensionTranslation('ui');
-    const { data, error, refetch } = useQuery({
-        queryKey: ['staff', 'words', locale],
-        queryFn: async () => (await http.get<{ words: Record<string, string> }>(`/api/client/extensions/staff/words/${encodeURIComponent(locale)}`)).data.words,
-        staleTime: Infinity,
-        gcTime: Infinity,
-    });
-    const t: Say = (key, values = {}) => {
-        if (!data) return '';
-        const form = typeof values.count === 'number' ? `${key}_${new Intl.PluralRules(locale).select(values.count)}` : key;
-        const text = data[form] ?? data[key] ?? key;
-        return text.replace(/:([a-z_]+)/g, (all, name: string) => (name in values ? (typeof values[name] === 'number' ? values[name].toLocaleString(locale) : apart(values[name] as string, locale)) : all));
-    };
+    const { t: say, locale, ready } = useExtensionTranslation('ui');
+    const t: Say = (key, values) => say(key, values, (value) => (typeof value === 'number' ? value.toLocaleString(locale) : apart(value, locale)));
 
     return {
         t,
         locale,
-        ready: data !== undefined,
-        failed: error !== null && data === undefined,
-        again: () => void refetch(),
+        ready,
         /** The panel itself does not turn its pages round. */
         dir: locale.startsWith('ar') ? ('rtl' as const) : ('ltr' as const),
         /** What went wrong, in the language of the reader. */
         problem: (cause: unknown): string => {
             const refused = refusal(cause);
-            return refused && data?.[`why.${refused.reason}`] ? t(`why.${refused.reason}`, refused.names) : httpErrorToHuman(cause);
+            const said = refused ? t(`why.${refused.reason}`, refused.names) : '';
+            return said && said !== `why.${refused!.reason}` ? said : httpErrorToHuman(cause);
         },
     };
 }
